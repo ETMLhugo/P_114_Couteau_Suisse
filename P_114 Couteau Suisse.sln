@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36327.8 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "P_114 Couteau Suisse", "P_114 Couteau Suisse\P_114 Couteau Suisse.csproj", "{8A624273-9B00-4956-A6EF-1136051214B7}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{8A624273-9B00-4956-A6EF-1136051214B7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8A624273-9B00-4956-A6EF-1136051214B7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8A624273-9B00-4956-A6EF-1136051214B7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8A624273-9B00-4956-A6EF-1136051214B7}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {62ADAD55-5FC2-4159-9972-F0FDFC62C8A1}
+	EndGlobalSection
+EndGlobal
