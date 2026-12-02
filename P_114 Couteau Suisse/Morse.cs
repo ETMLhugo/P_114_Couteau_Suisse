@@ -13,6 +13,7 @@
 
             Console.WriteLine("=== MENU PRINCIPAL ===");
             Console.WriteLine("1. Convertisseur de texte en code Morse");
+            Console.WriteLine("2. Convertisseur des nombres entre différentes bases");
             Console.WriteLine("0. Quitter");
             Console.Write("Votre choix : ");
         }
@@ -39,13 +40,18 @@
                             ConvertToMorse();
                             estValide = false;
                             break;
+                        //Option 2 : lance le convertisseur de bases
+                        case 2:
+                            Bases.ConvertBases();
+                            estValide = false;
+                            break;
                         //Option 0 : quitte le programme
                         case 0:
                             estValide = false;
                             return true;
                         //Nombre qui ne correspond à aucune option : on redemande
                         default:
-                            Console.WriteLine("Choix invalide.");
+                            Console.ForegroundColor = ConsoleColor.Red; Console.WriteLine("Choix invalide."); Console.ResetColor();
                             Console.Write("Votre choix : ");
                             estValide = true;
                             break;
@@ -56,7 +62,7 @@
                 //Ce n'est pas un nombre
                 else
                 {
-                    Console.WriteLine("Choix invalide.");
+                    Console.ForegroundColor = ConsoleColor.Red; Console.WriteLine("Choix invalide."); Console.ResetColor();
                     Console.Write("Votre choix : ");
                 }
             } while (estValide);
@@ -78,9 +84,23 @@
             texteMorse = texteMorse.ToUpper();
             Console.WriteLine("Résultat en Morse : \r");
             string phraseMorse = " ";
+            phraseMorse = bibliotequemorse(texteMorse);
 
             //Parcourt le texte caractère par caractère et ajoute son code Morse au résultat
-            foreach (char caracter in texteMorse)
+
+
+            //Affiche le texte converti en Morse
+            Console.WriteLine(phraseMorse);
+
+
+
+        }
+
+
+        public static string bibliotequemorse(string texte)
+        {
+            string phraseMorse = " ";
+            foreach (char caracter in texte)
             {
                 switch (caracter)
                 {
@@ -125,19 +145,11 @@
                     //L'espace entre deux mots est représenté par /
                     case ' ': phraseMorse += " / "; break;
                     //Caractère non pris en charge (accent, ponctuation...) : affiche une erreur en rouge
-                    default: Console.ForegroundColor = ConsoleColor.Red; Console.Write("Erreur caractères non pris en charge "); Console.ResetColor(); break;
+                    default: Console.ForegroundColor = ConsoleColor.Red; Console.Write("Erreur : caractère non pris en charge "); Console.ResetColor(); break;
                 }
             }
-
-            //Affiche le texte converti en Morse
-            Console.WriteLine(phraseMorse);
-
-
-
+            return phraseMorse;
         }
-
-
-
 
 
 

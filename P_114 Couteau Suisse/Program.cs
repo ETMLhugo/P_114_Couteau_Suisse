@@ -1,7 +1,7 @@
 ﻿using P_114_Couteau_Suisse;
 
 // ETML - 2026 - P_114
-// Createur Hugo Chevrette - CID2A
+// Créateur Hugo Chevrette - CID2A
 // Couteau Suisse
 // ///////////////////////////////////////////////////
 
