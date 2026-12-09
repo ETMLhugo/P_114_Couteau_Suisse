@@ -46,8 +46,9 @@
                             Bases.ConvertBases();
                             isValid = false;
                             break;
+                        //Option 3 : lance la stéganographie
                         case 3:
-                            steganographie.ConvertSteganographie();
+                            Steganography.ShowSteganographyMenu();
                             isValid = false;
                             break;
                         //Option 0 : quitte le programme
@@ -93,7 +94,7 @@
 
 
             //Affiche le texte converti en Morse
-            Console.WriteLine(morseText);
+            Console.ForegroundColor = ConsoleColor.Green; Console.WriteLine(morseText); Console.ResetColor();
 
 
         }

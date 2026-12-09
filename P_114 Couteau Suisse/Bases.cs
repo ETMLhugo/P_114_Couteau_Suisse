@@ -12,8 +12,8 @@
         {
             Console.Clear();
             Console.WriteLine("=== Convertisseur de bases ===");
-            Console.WriteLine("1. Décimal > Binaire"); // fait
-            Console.WriteLine("2. Binaire > Décimal"); // fait
+            Console.WriteLine("1. Décimal > Binaire");
+            Console.WriteLine("2. Binaire > Décimal");
             Console.WriteLine("3. Binaire > Octal");
             Console.WriteLine("4. Octal > Binaire");
             Console.WriteLine("5. Décimal > Octal");
@@ -23,7 +23,6 @@
             bool isValid;
             do
             {
-                //Vérifie que l'utilisateur a bien entré un nombre
                 //Vérifie que l'utilisateur a bien entré un nombre
                 isValid = int.TryParse(Console.ReadLine(), out choice);
                 if (isValid)
@@ -121,7 +120,7 @@
                 //Ce n'est pas un nombre : affiche une erreur en rouge
                 else
                 {
-                    Console.ForegroundColor = ConsoleColor.Red; Console.WriteLine("Erreur de nombre Décimal"); Console.ResetColor();
+                    Console.ForegroundColor = ConsoleColor.Red; Console.WriteLine("Erreur : nombre décimal invalide."); Console.ResetColor();
 
 
                 }
@@ -138,7 +137,7 @@
             do
             {
 
-                Console.Write("Entrez un nombre Binaire : ");
+                Console.Write("Entrez un nombre binaire : ");
                 //Vérifie que l'utilisateur a bien entré un nombre
                 isValid = int.TryParse(Console.ReadLine(), out number);
                 int result = 0;
@@ -160,7 +159,7 @@
                 //Le nombre n'est pas valide : affiche une erreur en rouge
                 if (!isValid)
                 {
-                    Console.ForegroundColor = ConsoleColor.Red; Console.WriteLine("Erreur de nombre Binaire"); Console.ResetColor();
+                    Console.ForegroundColor = ConsoleColor.Red; Console.WriteLine("Erreur : nombre binaire invalide (uniquement des 0 et des 1)."); Console.ResetColor();
                 }
                 else
                 {
@@ -190,7 +189,7 @@
             do
             {
 
-                Console.Write("Entrez un nombre Binaire : ");
+                Console.Write("Entrez un nombre binaire : ");
                 //Vérifie que l'utilisateur a bien entré un nombre
                 isValid = int.TryParse(Console.ReadLine(), out number);
                 int result = 0;
@@ -213,11 +212,11 @@
                 //Le nombre n'est pas valide : affiche une erreur en rouge
                 if (!isValid)
                 {
-                    Console.ForegroundColor = ConsoleColor.Red; Console.WriteLine("Erreur de nombre Binaire"); Console.ResetColor();
+                    Console.ForegroundColor = ConsoleColor.Red; Console.WriteLine("Erreur : nombre binaire invalide (uniquement des 0 et des 1)."); Console.ResetColor();
                 }
                 else
                 {
-                    //Étape 1 : convertit le binaire en décimal (stocké dans decimalTemp)
+                    //Étape 1 : convertit le binaire en décimal (stocké dans decimalValue)
                     while (number > 0)
                     {
                         digit = number % 10;
@@ -253,7 +252,7 @@
             do
             {
 
-                Console.Write("Entrez un nombre Octal : ");
+                Console.Write("Entrez un nombre octal : ");
                 //Vérifie que l'utilisateur a bien entré un nombre
                 isValid = int.TryParse(Console.ReadLine(), out number);
                 int result = 0;
@@ -276,11 +275,11 @@
                 //Le nombre n'est pas valide : affiche une erreur en rouge
                 if (!isValid)
                 {
-                    Console.ForegroundColor = ConsoleColor.Red; Console.WriteLine("Erreur de nombre Octal"); Console.ResetColor();
+                    Console.ForegroundColor = ConsoleColor.Red; Console.WriteLine("Erreur : nombre octal invalide (uniquement des chiffres de 0 à 7)."); Console.ResetColor();
                 }
                 else
                 {
-                    //Étape 1 : convertit l'octal en décimal (stocké dans decimalTemp)
+                    //Étape 1 : convertit l'octal en décimal (stocké dans decimalValue)
                     while (number > 0)
                     {
                         digit = number % 10;
@@ -316,18 +315,17 @@
             do
             {
 
-                Console.Write("Entrez un nombre Décimal : ");
+                Console.Write("Entrez un nombre décimal : ");
                 //Vérifie que l'utilisateur a bien entré un nombre
                 isValid = int.TryParse(Console.ReadLine(), out number);
                 int result = 0;
                 int power = 1;
                 int digit;
-                int numberCopy = number;
 
                 //Ce n'est pas un nombre : affiche une erreur en rouge
                 if (!isValid)
                 {
-                    Console.ForegroundColor = ConsoleColor.Red; Console.WriteLine("Erreur de nombre Décimal"); Console.ResetColor();
+                    Console.ForegroundColor = ConsoleColor.Red; Console.WriteLine("Erreur : nombre décimal invalide."); Console.ResetColor();
                 }
                 else
                 {
@@ -357,7 +355,7 @@
             do
             {
 
-                Console.Write("Entrez un nombre Octal : ");
+                Console.Write("Entrez un nombre octal : ");
                 //Vérifie que l'utilisateur a bien entré un nombre
                 isValid = int.TryParse(Console.ReadLine(), out number);
                 int result = 0;
@@ -379,7 +377,7 @@
                 //Le nombre n'est pas valide : affiche une erreur en rouge
                 if (!isValid)
                 {
-                    Console.ForegroundColor = ConsoleColor.Red; Console.WriteLine("Erreur de nombre Octal"); Console.ResetColor();
+                    Console.ForegroundColor = ConsoleColor.Red; Console.WriteLine("Erreur : nombre octal invalide (uniquement des chiffres de 0 à 7)."); Console.ResetColor();
                 }
                 else
                 {
