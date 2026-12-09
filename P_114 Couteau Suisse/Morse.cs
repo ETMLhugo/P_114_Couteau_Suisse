@@ -14,6 +14,7 @@
             Console.WriteLine("=== MENU PRINCIPAL ===");
             Console.WriteLine("1. Convertisseur de texte en code Morse");
             Console.WriteLine("2. Convertisseur des nombres entre différentes bases");
+            Console.WriteLine("3. Stéganographie");
             Console.WriteLine("0. Quitter");
             Console.Write("Votre choix : ");
         }
@@ -43,6 +44,10 @@
                         //Option 2 : lance le convertisseur de bases
                         case 2:
                             Bases.ConvertBases();
+                            isValid = false;
+                            break;
+                        case 3:
+                            steganographie.ConvertSteganographie();
                             isValid = false;
                             break;
                         //Option 0 : quitte le programme

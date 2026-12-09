@@ -61,32 +61,39 @@
             string motcacher = "";
             bool valide = true;
             Console.WriteLine("Texte porteur (ce que l'on verra) :");
-            texteporteur = Console.ReadLine();
+
 
             do
             {
+                texteporteur = Console.ReadLine();
                 if (texteporteur == "")
                 {
-                    Console.WriteLine("Erreur cela ne peut pas etre vide");
+
+                    Console.ForegroundColor = ConsoleColor.Red; Console.WriteLine("Erreur cela ne peut pas etre vide."); Console.ResetColor();
+                    valide = false;
                 }
-                else valide = false;
+                else valide = true;
 
             }
             while (valide == false);
-            valide = true;
+
 
             Console.WriteLine("Message secret à cacher (A-Z et espace) :");
-            textecacher = Console.ReadLine();
-            textecacher = textecacher.ToUpper();
+
             do
             {
+                valide = true;
+                textecacher = Console.ReadLine();
+                textecacher = textecacher.ToUpper();
                 if (textecacher == "")
                 {
-                    Console.WriteLine("Erreur cela ne peut pas etre vide");
+
+                    Console.ForegroundColor = ConsoleColor.Red; Console.WriteLine("Erreur cela ne peut pas etre vide."); Console.ResetColor();
+                    valide = false;
                 }
                 else
                 {
-                    valide == false
+
                     foreach (char c in textecacher)
                     {
                         if (((c < 'A') || (c > 'Z')) && (c != ' '))
@@ -98,7 +105,8 @@
 
                     if (!valide)
                     {
-                        Console.WriteLine("ERREUR");
+
+                        Console.ForegroundColor = ConsoleColor.Red; Console.WriteLine("ERREUR."); Console.ResetColor();
                         return;
                     }
 
@@ -108,7 +116,7 @@
                         string phraseSecret = "";
                         string lettre = caracter.ToString();
                         string morselettre;
-                        morselettre = Morse.bibliotequemorse(lettre);
+                        morselettre = Morse.ConvertToMorse(lettre);
 
                         foreach (char morse in morselettre)
                         {
@@ -128,31 +136,41 @@
             }
             while (valide == false);
 
+            if (texteporteur.Length < motcacher.Length)
+            {
+
+                Console.ForegroundColor = ConsoleColor.Red; Console.WriteLine("Le texte porteur est trop court pour cacher ce message."); Console.ResetColor();
+
+            }
+            else
+            {
+                string resulta = "";
+                for (int i = 0; i < texteporteur.Length; i++)
+                {
+                    resulta += texteporteur[i];
+
+                    if (i < motcacher.Length)
+                    {
+                        resulta += motcacher[i];
+                    }
+
+
+                }
+
+                File.WriteAllText("stegano.txt", resulta);
+                Console.WriteLine("Le texte avec stéganographie a été sauvegardé dans le fichier stegano.txt");
+
+
+
+
+            }
 
         }
-
-
-
 
         static void decoder()
         {
 
         }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     }
 }
