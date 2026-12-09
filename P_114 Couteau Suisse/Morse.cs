@@ -8,7 +8,7 @@
         /// <summary>
         /// Affiche le menu principal du Couteau Suisse dans la console
         /// </summary>
-        public void Showmenu()
+        public void ShowMenu()
         {
 
             Console.WriteLine("=== MENU PRINCIPAL ===");
@@ -22,38 +22,38 @@
         /// Lit le choix de l'utilisateur dans le menu et lance l'option choisie
         /// </summary>
         /// <returns>true si l'utilisateur veut quitter le programme, sinon false</returns>
-        public bool ChoixMenu()
+        public bool ReadMenuChoice()
         {
 
-            int choix;
-            bool estValide;
+            int choice;
+            bool isValid;
             do
             {
                 //Vérifie que l'utilisateur a bien entré un nombre
-                estValide = int.TryParse(Console.ReadLine(), out choix);
-                if (estValide)
+                isValid = int.TryParse(Console.ReadLine(), out choice);
+                if (isValid)
                 {
-                    switch (choix)
+                    switch (choice)
                     {
                         //Option 1 : lance le convertisseur Morse
                         case 1:
-                            ConvertToMorse();
-                            estValide = false;
+                            ShowMorseConverter();
+                            isValid = false;
                             break;
                         //Option 2 : lance le convertisseur de bases
                         case 2:
                             Bases.ConvertBases();
-                            estValide = false;
+                            isValid = false;
                             break;
                         //Option 0 : quitte le programme
                         case 0:
-                            estValide = false;
+                            isValid = false;
                             return true;
                         //Nombre qui ne correspond à aucune option : on redemande
                         default:
                             Console.ForegroundColor = ConsoleColor.Red; Console.WriteLine("Choix invalide."); Console.ResetColor();
                             Console.Write("Votre choix : ");
-                            estValide = true;
+                            isValid = true;
                             break;
                     }
 
@@ -65,97 +65,94 @@
                     Console.ForegroundColor = ConsoleColor.Red; Console.WriteLine("Choix invalide."); Console.ResetColor();
                     Console.Write("Votre choix : ");
                 }
-            } while (estValide);
+            } while (isValid);
             return false;
         }
 
         /// <summary>
         /// Demande un texte à l'utilisateur, le convertit en code Morse et affiche le résultat
         /// </summary>
-        static void ConvertToMorse()
+        static void ShowMorseConverter()
         {
             Console.Clear();
-            string texteMorse;
+            string text;
             Console.WriteLine("=== Convertisseur de texte en code Morse ===");
             Console.WriteLine("Entrez un mot ou une phrase (sans accents, lettres A-Z) :\r");
-            texteMorse = Console.ReadLine();
+            text = Console.ReadLine();
 
             //Met tout le texte en majuscules pour accepter aussi les minuscules
-            texteMorse = texteMorse.ToUpper();
+            text = text.ToUpper();
             Console.WriteLine("Résultat en Morse : \r");
-            string phraseMorse = " ";
-            phraseMorse = bibliotequemorse(texteMorse);
-
-            //Parcourt le texte caractère par caractère et ajoute son code Morse au résultat
+            string morseText = " ";
+            morseText = ConvertToMorse(text);
 
 
             //Affiche le texte converti en Morse
-            Console.WriteLine(phraseMorse);
-
+            Console.WriteLine(morseText);
 
 
         }
 
 
-        public static string bibliotequemorse(string texte)
+        /// <summary>
+        /// Convertit un texte en code Morse
+        /// </summary>
+        /// <param name="text">Texte à convertir (en majuscules)</param>
+        /// <returns>Le texte converti en Morse</returns>
+        public static string ConvertToMorse(string text)
         {
-            string phraseMorse = " ";
-            foreach (char caracter in texte)
+            string morseText = " ";
+            //Parcourt le texte caractère par caractère et ajoute son code Morse au résultat
+            foreach (char character in text)
             {
-                switch (caracter)
+                switch (character)
                 {
                     //Lettres de A à Z
-                    case 'A': phraseMorse += ".- "; break;
-                    case 'B': phraseMorse += "-... "; break;
-                    case 'C': phraseMorse += "-.-. "; break;
-                    case 'D': phraseMorse += "-.. "; break;
-                    case 'E': phraseMorse += ". "; break;
-                    case 'F': phraseMorse += "..-. "; break;
-                    case 'G': phraseMorse += "--. "; break;
-                    case 'H': phraseMorse += ".... "; break;
-                    case 'I': phraseMorse += ".. "; break;
-                    case 'J': phraseMorse += ".--- "; break;
-                    case 'K': phraseMorse += "-.- "; break;
-                    case 'L': phraseMorse += ".-.. "; break;
-                    case 'M': phraseMorse += "-- "; break;
-                    case 'N': phraseMorse += "-. "; break;
-                    case 'O': phraseMorse += "--- "; break;
-                    case 'P': phraseMorse += ".--. "; break;
-                    case 'Q': phraseMorse += "--.- "; break;
-                    case 'R': phraseMorse += ".-. "; break;
-                    case 'S': phraseMorse += "... "; break;
-                    case 'T': phraseMorse += "- "; break;
-                    case 'U': phraseMorse += "..- "; break;
-                    case 'V': phraseMorse += "...- "; break;
-                    case 'W': phraseMorse += ".-- "; break;
-                    case 'X': phraseMorse += "-..- "; break;
-                    case 'Y': phraseMorse += "-.-- "; break;
-                    case 'Z': phraseMorse += "--.. "; break;
+                    case 'A': morseText += ".- "; break;
+                    case 'B': morseText += "-... "; break;
+                    case 'C': morseText += "-.-. "; break;
+                    case 'D': morseText += "-.. "; break;
+                    case 'E': morseText += ". "; break;
+                    case 'F': morseText += "..-. "; break;
+                    case 'G': morseText += "--. "; break;
+                    case 'H': morseText += ".... "; break;
+                    case 'I': morseText += ".. "; break;
+                    case 'J': morseText += ".--- "; break;
+                    case 'K': morseText += "-.- "; break;
+                    case 'L': morseText += ".-.. "; break;
+                    case 'M': morseText += "-- "; break;
+                    case 'N': morseText += "-. "; break;
+                    case 'O': morseText += "--- "; break;
+                    case 'P': morseText += ".--. "; break;
+                    case 'Q': morseText += "--.- "; break;
+                    case 'R': morseText += ".-. "; break;
+                    case 'S': morseText += "... "; break;
+                    case 'T': morseText += "- "; break;
+                    case 'U': morseText += "..- "; break;
+                    case 'V': morseText += "...- "; break;
+                    case 'W': morseText += ".-- "; break;
+                    case 'X': morseText += "-..- "; break;
+                    case 'Y': morseText += "-.-- "; break;
+                    case 'Z': morseText += "--.. "; break;
                     //Chiffres de 0 à 9
-                    case '0': phraseMorse += "----- "; break;
-                    case '1': phraseMorse += ".---- "; break;
-                    case '2': phraseMorse += "..--- "; break;
-                    case '3': phraseMorse += "...-- "; break;
-                    case '4': phraseMorse += "....- "; break;
-                    case '5': phraseMorse += "..... "; break;
-                    case '6': phraseMorse += "-.... "; break;
-                    case '7': phraseMorse += "--... "; break;
-                    case '8': phraseMorse += "---.. "; break;
-                    case '9': phraseMorse += "----. "; break;
+                    case '0': morseText += "----- "; break;
+                    case '1': morseText += ".---- "; break;
+                    case '2': morseText += "..--- "; break;
+                    case '3': morseText += "...-- "; break;
+                    case '4': morseText += "....- "; break;
+                    case '5': morseText += "..... "; break;
+                    case '6': morseText += "-.... "; break;
+                    case '7': morseText += "--... "; break;
+                    case '8': morseText += "---.. "; break;
+                    case '9': morseText += "----. "; break;
                     //L'espace entre deux mots est représenté par /
-                    case ' ': phraseMorse += " / "; break;
+                    case ' ': morseText += " / "; break;
                     //Caractère non pris en charge (accent, ponctuation...) : affiche une erreur en rouge
                     default: Console.ForegroundColor = ConsoleColor.Red; Console.Write("Erreur : caractère non pris en charge "); Console.ResetColor(); break;
                 }
             }
-            return phraseMorse;
+            return morseText;
         }
-
-
-
-
-
-
 
 
     }

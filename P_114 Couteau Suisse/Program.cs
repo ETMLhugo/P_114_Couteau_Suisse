@@ -7,21 +7,20 @@
 
 
 Morse morse = new Morse();
-bool quitter = false;
+bool wantsToQuit = false;
 
 //Affiche le menu en boucle jusqu'à ce que l'utilisateur choisisse de quitter
-while (!quitter)
+while (!wantsToQuit)
 {
     Console.Clear();
-    morse.Showmenu();
-    quitter = morse.ChoixMenu();
+    morse.ShowMenu();
+    wantsToQuit = morse.ReadMenuChoice();
 
     //Met le programme en pause avant de réafficher le menu
-    if (!quitter)
+    if (!wantsToQuit)
     {
         Console.WriteLine("Appuyez sur une touche pour continuer...");
         Console.ReadKey();
     }
 }
-
 

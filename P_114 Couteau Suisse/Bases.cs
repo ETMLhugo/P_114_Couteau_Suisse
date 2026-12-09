@@ -19,53 +19,53 @@
             Console.WriteLine("5. Décimal > Octal");
             Console.WriteLine("6. Octal > Décimal");
             Console.Write("Votre choix : ");
-            int choix;
-            bool estValide;
+            int choice;
+            bool isValid;
             do
             {
                 //Vérifie que l'utilisateur a bien entré un nombre
                 //Vérifie que l'utilisateur a bien entré un nombre
-                estValide = int.TryParse(Console.ReadLine(), out choix);
-                if (estValide)
+                isValid = int.TryParse(Console.ReadLine(), out choice);
+                if (isValid)
                 {
-                    switch (choix)
+                    switch (choice)
                     {
 
                         //Option 1 : décimal vers binaire
                         case 1:
-                            ConvertDeciToBin();
-                            estValide = false;
+                            ConvertDecimalToBinary();
+                            isValid = false;
                             break;
                         //Option 2 : binaire vers décimal
                         case 2:
-                            ConvertBinToDeci();
-                            estValide = false;
+                            ConvertBinaryToDecimal();
+                            isValid = false;
                             break;
                         //Option 3 : binaire vers octal
                         case 3:
-                            ConvertBinToOct();
-                            estValide = false;
+                            ConvertBinaryToOctal();
+                            isValid = false;
                             break;
                         //Option 4 : octal vers binaire
                         case 4:
-                            ConvertOctToBin();
-                            estValide = false;
+                            ConvertOctalToBinary();
+                            isValid = false;
                             break;
                         //Option 5 : décimal vers octal
                         case 5:
-                            ConvertDeciToOct();
-                            estValide = false;
+                            ConvertDecimalToOctal();
+                            isValid = false;
                             break;
                         //Option 6 : octal vers décimal
                         case 6:
-                            ConvertOctToDeci();
-                            estValide = false;
+                            ConvertOctalToDecimal();
+                            isValid = false;
                             break;
                         //Nombre qui ne correspond à aucune option : on redemande
                         default:
                             Console.ForegroundColor = ConsoleColor.Red; Console.WriteLine("Choix invalide."); Console.ResetColor();
                             Console.Write("Votre choix : ");
-                            estValide = true;
+                            isValid = true;
                             break;
                     }
 
@@ -79,44 +79,44 @@
 
                     Console.Write("Votre choix : ");
                 }
-            } while (estValide);
+            } while (isValid);
 
         }
 
         /// <summary>
         /// Demande un nombre décimal à l'utilisateur, le convertit en binaire et affiche le résultat
         /// </summary>
-        static void ConvertDeciToBin()
+        static void ConvertDecimalToBinary()
         {
             int number;
-            bool ok;
+            bool isValid;
             do
             {
 
                 Console.Write("Entrez un nombre décimal : ");
                 //Vérifie que l'utilisateur a bien entré un nombre
-                ok = int.TryParse(Console.ReadLine(), out number);
-                string binaire = "";
-                if (ok)
+                isValid = int.TryParse(Console.ReadLine(), out number);
+                string binary = "";
+                if (isValid)
                 {
                     //0 donne directement 0 en binaire
                     if (number == 0)
                     {
-                        binaire = "0";
+                        binary = "0";
                     }
 
                     //Divise par 2 jusqu'à arriver à 0 et ajoute chaque reste devant le résultat
                     while (number > 0)
                     {
-                        int reste = number % 2;
-                        binaire = reste + binaire;
+                        int remainder = number % 2;
+                        binary = remainder + binary;
                         number = number / 2;
 
                     }
                     //Affiche le nombre converti en binaire
-                    Console.ForegroundColor = ConsoleColor.Green; Console.WriteLine("Résultat : " + binaire); Console.ResetColor();
+                    Console.ForegroundColor = ConsoleColor.Green; Console.WriteLine("Résultat : " + binary); Console.ResetColor();
                     //Conversion terminée, on sort de la boucle
-                    ok = false;
+                    isValid = false;
                 }
                 //Ce n'est pas un nombre : affiche une erreur en rouge
                 else
@@ -125,40 +125,40 @@
 
 
                 }
-            } while (ok);
+            } while (isValid);
         }
 
         /// <summary>
         /// Demande un nombre binaire à l'utilisateur, le convertit en décimal et affiche le résultat
         /// </summary>
-        static void ConvertBinToDeci()
+        static void ConvertBinaryToDecimal()
         {
             int number;
-            bool ok;
+            bool isValid;
             do
             {
 
                 Console.Write("Entrez un nombre Binaire : ");
                 //Vérifie que l'utilisateur a bien entré un nombre
-                ok = int.TryParse(Console.ReadLine(), out number);
-                int resultat = 0;
-                int puissance = 1;
-                int chiffre;
+                isValid = int.TryParse(Console.ReadLine(), out number);
+                int result = 0;
+                int power = 1;
+                int digit;
                 //Copie du nombre pour le vérifier sans modifier l'original
-                int test = number;
+                int numberCopy = number;
 
                 //Vérifie chiffre par chiffre qu'il n'y a que des 0 et des 1
-                while (test > 0)
+                while (numberCopy > 0)
                 {
-                    if (test % 10 > 1)
+                    if (numberCopy % 10 > 1)
                     {
-                        ok = false;
+                        isValid = false;
                     }
-                    test = test / 10;
+                    numberCopy = numberCopy / 10;
                 }
 
                 //Le nombre n'est pas valide : affiche une erreur en rouge
-                if (!ok)
+                if (!isValid)
                 {
                     Console.ForegroundColor = ConsoleColor.Red; Console.WriteLine("Erreur de nombre Binaire"); Console.ResetColor();
                 }
@@ -167,51 +167,51 @@
                     //Multiplie chaque chiffre par sa puissance de 2 (1, 2, 4, 8...) en partant de la droite et additionne le tout
                     while (number > 0)
                     {
-                        chiffre = number % 10;
-                        resultat = resultat + chiffre * puissance;
-                        puissance = puissance * 2;
+                        digit = number % 10;
+                        result = result + digit * power;
+                        power = power * 2;
                         number = number / 10;
                     }
                     //Affiche le nombre converti en décimal
-                    Console.ForegroundColor = ConsoleColor.Green; Console.WriteLine("Résultat : " + resultat); Console.ResetColor();
+                    Console.ForegroundColor = ConsoleColor.Green; Console.WriteLine("Résultat : " + result); Console.ResetColor();
                     //Conversion terminée, on sort de la boucle
-                    ok = false;
+                    isValid = false;
                 }
-            } while (ok);
+            } while (isValid);
         }
 
         /// <summary>
         /// Demande un nombre binaire à l'utilisateur, le convertit en octal et affiche le résultat
         /// </summary>
-        static void ConvertBinToOct()
+        static void ConvertBinaryToOctal()
         {
             int number;
-            bool ok;
+            bool isValid;
             do
             {
 
                 Console.Write("Entrez un nombre Binaire : ");
                 //Vérifie que l'utilisateur a bien entré un nombre
-                ok = int.TryParse(Console.ReadLine(), out number);
-                int resultat = 0;
-                int puissance = 1;
-                int chiffre;
+                isValid = int.TryParse(Console.ReadLine(), out number);
+                int result = 0;
+                int power = 1;
+                int digit;
                 //Copie du nombre pour le vérifier sans modifier l'original
-                int test = number;
-                int decimalTemp = 0;
+                int numberCopy = number;
+                int decimalValue = 0;
 
                 //Vérifie chiffre par chiffre qu'il n'y a que des 0 et des 1
-                while (test > 0)
+                while (numberCopy > 0)
                 {
-                    if (test % 10 > 1)
+                    if (numberCopy % 10 > 1)
                     {
-                        ok = false;
+                        isValid = false;
                     }
-                    test = test / 10;
+                    numberCopy = numberCopy / 10;
                 }
 
                 //Le nombre n'est pas valide : affiche une erreur en rouge
-                if (!ok)
+                if (!isValid)
                 {
                     Console.ForegroundColor = ConsoleColor.Red; Console.WriteLine("Erreur de nombre Binaire"); Console.ResetColor();
                 }
@@ -220,61 +220,61 @@
                     //Étape 1 : convertit le binaire en décimal (stocké dans decimalTemp)
                     while (number > 0)
                     {
-                        chiffre = number % 10;
-                        decimalTemp = decimalTemp + chiffre * puissance;
-                        puissance = puissance * 2;
+                        digit = number % 10;
+                        decimalValue = decimalValue + digit * power;
+                        power = power * 2;
                         number = number / 10;
                     }
 
                     //Étape 2 : convertit le décimal en octal en divisant par 8, chaque reste est placé à sa position grâce aux puissances de 10
-                    puissance = 1;
-                    while (decimalTemp > 0)
+                    power = 1;
+                    while (decimalValue > 0)
                     {
-                        chiffre = decimalTemp % 8;
-                        resultat = resultat + chiffre * puissance;
-                        puissance = puissance * 10;
-                        decimalTemp = decimalTemp / 8;
+                        digit = decimalValue % 8;
+                        result = result + digit * power;
+                        power = power * 10;
+                        decimalValue = decimalValue / 8;
                     }
                     //Affiche le nombre converti en octal
-                    Console.ForegroundColor = ConsoleColor.Green; Console.WriteLine("Résultat : " + resultat); Console.ResetColor();
+                    Console.ForegroundColor = ConsoleColor.Green; Console.WriteLine("Résultat : " + result); Console.ResetColor();
                     //Conversion terminée, on sort de la boucle
-                    ok = false;
+                    isValid = false;
                 }
-            } while (ok);
+            } while (isValid);
         }
 
         /// <summary>
         /// Demande un nombre octal à l'utilisateur, le convertit en binaire et affiche le résultat
         /// </summary>
-        static void ConvertOctToBin()
+        static void ConvertOctalToBinary()
         {
             int number;
-            bool ok;
+            bool isValid;
             do
             {
 
                 Console.Write("Entrez un nombre Octal : ");
                 //Vérifie que l'utilisateur a bien entré un nombre
-                ok = int.TryParse(Console.ReadLine(), out number);
-                int resultat = 0;
-                int puissance = 1;
-                int chiffre;
+                isValid = int.TryParse(Console.ReadLine(), out number);
+                int result = 0;
+                int power = 1;
+                int digit;
                 //Copie du nombre pour le vérifier sans modifier l'original
-                int test = number;
-                int decimalTemp = 0;
+                int numberCopy = number;
+                int decimalValue = 0;
 
                 //Vérifie chiffre par chiffre qu'il n'y a que des chiffres de 0 à 7
-                while (test > 0)
+                while (numberCopy > 0)
                 {
-                    if (test % 10 > 7)
+                    if (numberCopy % 10 > 7)
                     {
-                        ok = false;
+                        isValid = false;
                     }
-                    test = test / 10;
+                    numberCopy = numberCopy / 10;
                 }
 
                 //Le nombre n'est pas valide : affiche une erreur en rouge
-                if (!ok)
+                if (!isValid)
                 {
                     Console.ForegroundColor = ConsoleColor.Red; Console.WriteLine("Erreur de nombre Octal"); Console.ResetColor();
                 }
@@ -283,49 +283,49 @@
                     //Étape 1 : convertit l'octal en décimal (stocké dans decimalTemp)
                     while (number > 0)
                     {
-                        chiffre = number % 10;
-                        decimalTemp = decimalTemp + chiffre * puissance;
-                        puissance = puissance * 8;
+                        digit = number % 10;
+                        decimalValue = decimalValue + digit * power;
+                        power = power * 8;
                         number = number / 10;
                     }
 
                     //Étape 2 : convertit le décimal en binaire en divisant par 2, chaque reste est placé à sa position grâce aux puissances de 10
-                    puissance = 1;
-                    while (decimalTemp > 0)
+                    power = 1;
+                    while (decimalValue > 0)
                     {
-                        chiffre = decimalTemp % 2;
-                        resultat = resultat + chiffre * puissance;
-                        puissance = puissance * 10;
-                        decimalTemp = decimalTemp / 2;
+                        digit = decimalValue % 2;
+                        result = result + digit * power;
+                        power = power * 10;
+                        decimalValue = decimalValue / 2;
                     }
                     //Affiche le nombre converti en binaire
-                    Console.ForegroundColor = ConsoleColor.Green; Console.WriteLine("Résultat : " + resultat); Console.ResetColor();
+                    Console.ForegroundColor = ConsoleColor.Green; Console.WriteLine("Résultat : " + result); Console.ResetColor();
                     //Conversion terminée, on sort de la boucle
-                    ok = false;
+                    isValid = false;
                 }
-            } while (ok);
+            } while (isValid);
         }
 
         /// <summary>
         /// Demande un nombre décimal à l'utilisateur, le convertit en octal et affiche le résultat
         /// </summary>
-        static void ConvertDeciToOct()
+        static void ConvertDecimalToOctal()
         {
             int number;
-            bool ok;
+            bool isValid;
             do
             {
 
                 Console.Write("Entrez un nombre Décimal : ");
                 //Vérifie que l'utilisateur a bien entré un nombre
-                ok = int.TryParse(Console.ReadLine(), out number);
-                int resultat = 0;
-                int puissance = 1;
-                int chiffre;
-                int test = number;
+                isValid = int.TryParse(Console.ReadLine(), out number);
+                int result = 0;
+                int power = 1;
+                int digit;
+                int numberCopy = number;
 
                 //Ce n'est pas un nombre : affiche une erreur en rouge
-                if (!ok)
+                if (!isValid)
                 {
                     Console.ForegroundColor = ConsoleColor.Red; Console.WriteLine("Erreur de nombre Décimal"); Console.ResetColor();
                 }
@@ -334,50 +334,50 @@
                     //Divise par 8 jusqu'à arriver à 0, chaque reste est placé à sa position grâce aux puissances de 10
                     while (number > 0)
                     {
-                        chiffre = number % 8;
-                        resultat = resultat + chiffre * puissance;
-                        puissance = puissance * 10;
+                        digit = number % 8;
+                        result = result + digit * power;
+                        power = power * 10;
                         number = number / 8;
                     }
                     //Affiche le nombre converti en octal
-                    Console.ForegroundColor = ConsoleColor.Green; Console.WriteLine("Résultat : " + resultat); Console.ResetColor();
+                    Console.ForegroundColor = ConsoleColor.Green; Console.WriteLine("Résultat : " + result); Console.ResetColor();
                     //Conversion terminée, on sort de la boucle
-                    ok = false;
+                    isValid = false;
                 }
-            } while (ok);
+            } while (isValid);
         }
 
         /// <summary>
         /// Demande un nombre octal à l'utilisateur, le convertit en décimal et affiche le résultat
         /// </summary>
-        static void ConvertOctToDeci()
+        static void ConvertOctalToDecimal()
         {
             int number;
-            bool ok;
+            bool isValid;
             do
             {
 
                 Console.Write("Entrez un nombre Octal : ");
                 //Vérifie que l'utilisateur a bien entré un nombre
-                ok = int.TryParse(Console.ReadLine(), out number);
-                int resultat = 0;
-                int puissance = 1;
-                int chiffre;
+                isValid = int.TryParse(Console.ReadLine(), out number);
+                int result = 0;
+                int power = 1;
+                int digit;
                 //Copie du nombre pour le vérifier sans modifier l'original
-                int test = number;
+                int numberCopy = number;
 
                 //Vérifie chiffre par chiffre qu'il n'y a que des chiffres de 0 à 7
-                while (test > 0)
+                while (numberCopy > 0)
                 {
-                    if (test % 10 > 7)
+                    if (numberCopy % 10 > 7)
                     {
-                        ok = false;
+                        isValid = false;
                     }
-                    test = test / 10;
+                    numberCopy = numberCopy / 10;
                 }
 
                 //Le nombre n'est pas valide : affiche une erreur en rouge
-                if (!ok)
+                if (!isValid)
                 {
                     Console.ForegroundColor = ConsoleColor.Red; Console.WriteLine("Erreur de nombre Octal"); Console.ResetColor();
                 }
@@ -386,29 +386,18 @@
                     //Multiplie chaque chiffre par sa puissance de 8 (1, 8, 64...) en partant de la droite et additionne le tout
                     while (number > 0)
                     {
-                        chiffre = number % 10;
-                        resultat = resultat + chiffre * puissance;
-                        puissance = puissance * 8;
+                        digit = number % 10;
+                        result = result + digit * power;
+                        power = power * 8;
                         number = number / 10;
                     }
                     //Affiche le nombre converti en décimal
-                    Console.ForegroundColor = ConsoleColor.Green; Console.WriteLine("Résultat : " + resultat); Console.ResetColor();
+                    Console.ForegroundColor = ConsoleColor.Green; Console.WriteLine("Résultat : " + result); Console.ResetColor();
                     //Conversion terminée, on sort de la boucle
-                    ok = false;
+                    isValid = false;
                 }
-            } while (ok);
+            } while (isValid);
         }
-
-
-
-
-
-
-
-
-
-
-
 
 
     }
