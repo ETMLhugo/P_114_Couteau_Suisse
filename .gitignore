@@ -1,0 +1,5 @@
+# Dossiers générés automatiquement par Visual Studio et .NET
+.vs/
+bin/
+obj/
+*.user
