@@ -1,5 +1,12 @@
 ﻿namespace P_114_Couteau_Suisse
 {
+    // ETML - 2026 - P_114
+    // Créateur Hugo Chevrette - CID2A
+    // Couteau Suisse
+    // ///////////////////////////////////////////////////
+
+
+
     /// <summary>
     /// Convertisseur des nombres entre différentes bases (décimal, binaire, octal)
     /// </summary>
@@ -62,8 +69,8 @@
                             break;
                         //Nombre qui ne correspond à aucune option : on redemande
                         default:
-                            Console.ForegroundColor = ConsoleColor.Red; Console.WriteLine("Choix invalide."); Console.ResetColor();
-                            Console.Write("Votre choix : ");
+                            Console.ForegroundColor = ConsoleColor.Red; Console.WriteLine("\nChoix invalide."); Console.ResetColor();
+                            Console.Write("\nVotre choix : ");
                             isValid = true;
                             break;
                     }
@@ -74,9 +81,9 @@
                 else
                 {
 
-                    Console.ForegroundColor = ConsoleColor.Red; Console.WriteLine("Choix invalide."); Console.ResetColor();
+                    Console.ForegroundColor = ConsoleColor.Red; Console.WriteLine("\nChoix invalide."); Console.ResetColor();
 
-                    Console.Write("Votre choix : ");
+                    Console.Write("\nVotre choix : ");
                 }
             } while (isValid);
 
@@ -113,14 +120,14 @@
 
                     }
                     //Affiche le nombre converti en binaire
-                    Console.ForegroundColor = ConsoleColor.Green; Console.WriteLine("Résultat : " + binary); Console.ResetColor();
+                    Console.ForegroundColor = ConsoleColor.Green; Console.WriteLine("\nRésultat : " + binary); Console.ResetColor();
                     //Conversion terminée, on sort de la boucle
                     isValid = false;
                 }
                 //Ce n'est pas un nombre : affiche une erreur en rouge
                 else
                 {
-                    Console.ForegroundColor = ConsoleColor.Red; Console.WriteLine("Erreur : nombre décimal invalide."); Console.ResetColor();
+                    Console.ForegroundColor = ConsoleColor.Red; Console.WriteLine("\nErreur : nombre décimal invalide."); Console.ResetColor();
 
 
                 }
@@ -159,7 +166,7 @@
                 //Le nombre n'est pas valide : affiche une erreur en rouge
                 if (!isValid)
                 {
-                    Console.ForegroundColor = ConsoleColor.Red; Console.WriteLine("Erreur : nombre binaire invalide (uniquement des 0 et des 1)."); Console.ResetColor();
+                    Console.ForegroundColor = ConsoleColor.Red; Console.WriteLine("\nErreur : nombre binaire invalide (uniquement des 0 et des 1)."); Console.ResetColor();
                 }
                 else
                 {
@@ -172,7 +179,7 @@
                         number = number / 10;
                     }
                     //Affiche le nombre converti en décimal
-                    Console.ForegroundColor = ConsoleColor.Green; Console.WriteLine("Résultat : " + result); Console.ResetColor();
+                    Console.ForegroundColor = ConsoleColor.Green; Console.WriteLine("\nRésultat : " + result); Console.ResetColor();
                     //Conversion terminée, on sort de la boucle
                     isValid = false;
                 }
@@ -212,7 +219,7 @@
                 //Le nombre n'est pas valide : affiche une erreur en rouge
                 if (!isValid)
                 {
-                    Console.ForegroundColor = ConsoleColor.Red; Console.WriteLine("Erreur : nombre binaire invalide (uniquement des 0 et des 1)."); Console.ResetColor();
+                    Console.ForegroundColor = ConsoleColor.Red; Console.WriteLine("\nErreur : nombre binaire invalide (uniquement des 0 et des 1)."); Console.ResetColor();
                 }
                 else
                 {
@@ -235,7 +242,7 @@
                         decimalValue = decimalValue / 8;
                     }
                     //Affiche le nombre converti en octal
-                    Console.ForegroundColor = ConsoleColor.Green; Console.WriteLine("Résultat : " + result); Console.ResetColor();
+                    Console.ForegroundColor = ConsoleColor.Green; Console.WriteLine(\n"\nRésultat : " + result); Console.ResetColor();
                     //Conversion terminée, on sort de la boucle
                     isValid = false;
                 }
@@ -298,7 +305,7 @@
                         decimalValue = decimalValue / 2;
                     }
                     //Affiche le nombre converti en binaire
-                    Console.ForegroundColor = ConsoleColor.Green; Console.WriteLine("Résultat : " + result); Console.ResetColor();
+                    Console.ForegroundColor = ConsoleColor.Green; Console.WriteLine("\nRésultat : " + result); Console.ResetColor();
                     //Conversion terminée, on sort de la boucle
                     isValid = false;
                 }
@@ -325,7 +332,7 @@
                 //Ce n'est pas un nombre : affiche une erreur en rouge
                 if (!isValid)
                 {
-                    Console.ForegroundColor = ConsoleColor.Red; Console.WriteLine("Erreur : nombre décimal invalide."); Console.ResetColor();
+                    Console.ForegroundColor = ConsoleColor.Red; Console.WriteLine("\nErreur : nombre décimal invalide."); Console.ResetColor();
                 }
                 else
                 {
@@ -338,7 +345,7 @@
                         number = number / 8;
                     }
                     //Affiche le nombre converti en octal
-                    Console.ForegroundColor = ConsoleColor.Green; Console.WriteLine("Résultat : " + result); Console.ResetColor();
+                    Console.ForegroundColor = ConsoleColor.Green; Console.WriteLine("\nRésultat : " + result); Console.ResetColor();
                     //Conversion terminée, on sort de la boucle
                     isValid = false;
                 }
@@ -377,7 +384,7 @@
                 //Le nombre n'est pas valide : affiche une erreur en rouge
                 if (!isValid)
                 {
-                    Console.ForegroundColor = ConsoleColor.Red; Console.WriteLine("Erreur : nombre octal invalide (uniquement des chiffres de 0 à 7)."); Console.ResetColor();
+                    Console.ForegroundColor = ConsoleColor.Red; Console.WriteLine("\nErreur : nombre octal invalide (uniquement des chiffres de 0 à 7)."); Console.ResetColor();
                 }
                 else
                 {
@@ -390,7 +397,7 @@
                         number = number / 10;
                     }
                     //Affiche le nombre converti en décimal
-                    Console.ForegroundColor = ConsoleColor.Green; Console.WriteLine("Résultat : " + result); Console.ResetColor();
+                    Console.ForegroundColor = ConsoleColor.Green; Console.WriteLine("\nRésultat : " + result); Console.ResetColor();
                     //Conversion terminée, on sort de la boucle
                     isValid = false;
                 }

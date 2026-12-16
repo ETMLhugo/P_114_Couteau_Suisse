@@ -19,7 +19,7 @@ while (!wantsToQuit)
     //Met le programme en pause avant de réafficher le menu
     if (!wantsToQuit)
     {
-        Console.WriteLine("Appuyez sur une touche pour continuer...");
+        Console.WriteLine("\nAppuyez sur une touche pour continuer...");
         Console.ReadKey();
     }
 }

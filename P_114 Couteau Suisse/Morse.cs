@@ -1,5 +1,14 @@
 ﻿namespace P_114_Couteau_Suisse
 {
+
+    // ETML - 2026 - P_114
+    // Créateur Hugo Chevrette - CID2A
+    // Couteau Suisse
+    // ///////////////////////////////////////////////////
+
+
+
+
     /// <summary>
     /// Menu du Couteau Suisse et convertisseur de texte en code Morse
     /// </summary>
@@ -88,7 +97,7 @@
 
             //Met tout le texte en majuscules pour accepter aussi les minuscules
             text = text.ToUpper();
-            Console.WriteLine("Résultat en Morse : \r");
+            Console.WriteLine("\nRésultat en Morse : \r");
             string morseText = " ";
             morseText = ConvertToMorse(text);
 
@@ -154,7 +163,7 @@
                     //L'espace entre deux mots est représenté par /
                     case ' ': morseText += " / "; break;
                     //Caractère non pris en charge (accent, ponctuation...) : affiche une erreur en rouge
-                    default: Console.ForegroundColor = ConsoleColor.Red; Console.Write("Erreur : caractère non pris en charge "); Console.ResetColor(); break;
+                    default: Console.ForegroundColor = ConsoleColor.Red; Console.Write("\nErreur : caractère non pris en charge "); Console.ResetColor(); break;
                 }
             }
             return morseText;

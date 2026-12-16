@@ -1,5 +1,13 @@
 ﻿namespace P_114_Couteau_Suisse
 {
+
+    // ETML - 2026 - P_114
+    // Créateur Hugo Chevrette - CID2A
+    // Couteau Suisse
+    // ///////////////////////////////////////////////////
+
+
+
     /// <summary>
     /// Cache un message secret en Morse dans un texte porteur avec des caractères invisibles, et le retrouve
     /// </summary>
@@ -11,8 +19,12 @@
         const char LETTER_SEPARATOR = '\u200D';
         const char WORD_SEPARATOR = '\u2060';
 
-        //Fichier qui contient le texte avec le message caché
-        const string OUTPUT_FILE = "stegano.txt";
+        // Chemin complet vers le fichier stegano.txt dans le dossier Documents de l'utilisateur
+        static readonly string OUTPUT_FILE = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
+            "stegano.txt"
+        );
+
 
         /// <summary>
         /// Affiche le menu de la stéganographie et lance l'option choisie
@@ -87,7 +99,7 @@
                 if (coverText == "")
                 {
 
-                    Console.ForegroundColor = ConsoleColor.Red; Console.WriteLine("Erreur : le texte ne peut pas être vide."); Console.ResetColor();
+                    Console.ForegroundColor = ConsoleColor.Red; Console.WriteLine("\nErreur : le texte ne peut pas être vide."); Console.ResetColor();
                     isValid = false;
                 }
                 else isValid = true;
@@ -108,7 +120,7 @@
                 if (secret == "")
                 {
 
-                    Console.ForegroundColor = ConsoleColor.Red; Console.WriteLine("Erreur : le texte ne peut pas être vide."); Console.ResetColor();
+                    Console.ForegroundColor = ConsoleColor.Red; Console.WriteLine("\nErreur : le texte ne peut pas être vide."); Console.ResetColor();
                     isValid = false;
                 }
                 else
@@ -127,7 +139,7 @@
                     if (!isValid)
                     {
 
-                        Console.ForegroundColor = ConsoleColor.Red; Console.WriteLine("Erreur : le message ne doit contenir que des lettres A-Z et des espaces."); Console.ResetColor();
+                        Console.ForegroundColor = ConsoleColor.Red; Console.WriteLine("\nErreur : le message ne doit contenir que des lettres A-Z et des espaces."); Console.ResetColor();
                         return;
                     }
 
@@ -158,35 +170,35 @@
             }
             while (isValid == false);
 
-            //Il faut au moins un caractère du texte porteur par caractère invisible
-            if (coverText.Length < hiddenMarkers.Length)
-            {
 
-                Console.ForegroundColor = ConsoleColor.Red; Console.WriteLine("Le texte porteur est trop court pour cacher ce message."); Console.ResetColor();
+            // Ajoute tous les caractères invisibles dans le texte porteur
+            string result = "";
+            int markerIndex = 0;
 
-            }
-            else
+            for (int i = 0; i < coverText.Length; i++)
             {
-                //Ajoute un caractère invisible après chaque caractère du texte porteur, tant qu'il en reste
-                string result = "";
-                for (int i = 0; i < coverText.Length; i++)
+                // Ajoute le caractère visible
+                result += coverText[i];
+
+                // Calcule le nombre de caractères invisibles à ajouter
+                int markersToInsert = ((i + 1) * hiddenMarkers.Length / coverText.Length)
+                                    - (i * hiddenMarkers.Length / coverText.Length);
+
+                // Ajoute les caractères invisibles correspondants
+                for (int j = 0; j < markersToInsert; j++)
                 {
-                    result += coverText[i];
-
-                    if (i < hiddenMarkers.Length)
-                    {
-                        result += hiddenMarkers[i];
-                    }
-
-
+                    result += hiddenMarkers[markerIndex];
+                    markerIndex++;
                 }
-
-                //Sauvegarde le texte avec le message caché
-                File.WriteAllText(OUTPUT_FILE, result);
-                Console.ForegroundColor = ConsoleColor.Green; Console.WriteLine("Le texte avec stéganographie a été sauvegardé dans le fichier " + OUTPUT_FILE); Console.ResetColor();
-
-
             }
+
+            // Sauvegarde le texte avec le message caché
+            File.WriteAllText(OUTPUT_FILE, result);
+
+            Console.ForegroundColor = ConsoleColor.Green;
+            Console.WriteLine("\nLe texte avec stéganographie a été sauvegardé dans le fichier " + OUTPUT_FILE);
+            Console.ResetColor();
+
 
         }
 
@@ -198,7 +210,7 @@
             if (!File.Exists(OUTPUT_FILE))
             {
 
-                Console.ForegroundColor = ConsoleColor.Red; Console.WriteLine("Erreur : le fichier " + OUTPUT_FILE + " est introuvable."); Console.ResetColor();
+                Console.ForegroundColor = ConsoleColor.Red; Console.WriteLine("\nErreur : le fichier " + OUTPUT_FILE + " est introuvable."); Console.ResetColor();
                 return;
 
             }
@@ -226,13 +238,13 @@
                 //Aucun caractère invisible trouvé : le texte ne cache rien
                 if (message.Length <= 0)
                 {
-                    Console.ForegroundColor = ConsoleColor.Red; Console.WriteLine("Ce texte ne contient aucun message caché."); Console.ResetColor();
+                    Console.ForegroundColor = ConsoleColor.Red; Console.WriteLine("\nCe texte ne contient aucun message caché."); Console.ResetColor();
                 }
                 else
                 {
 
 
-                    Console.ForegroundColor = ConsoleColor.Green; Console.WriteLine("Voici le message caché : " + message); Console.ResetColor();
+                    Console.ForegroundColor = ConsoleColor.Green; Console.WriteLine("\nVoici le message caché : " + message); Console.ResetColor();
 
 
                 }
